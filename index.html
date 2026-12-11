@@ -161,6 +161,9 @@
 .tt-cs .stage > .v.before{position:absolute;inset:0;opacity:0;pointer-events:none}
 .tt-cs .stage.show-before > .v.before{position:relative;opacity:1;pointer-events:auto}
 .tt-cs .stage.show-before > .v.after{position:absolute;inset:0;opacity:0;pointer-events:none}
+/* Desktop stages keep a fixed frame (set per pair via --ar, the taller image's ratio) so toggling never resizes the section */
+.tt-cs .stage:not(.phones-stage){aspect-ratio:var(--ar,16/10);background:var(--surface)}
+.tt-cs .stage:not(.phones-stage) > img.v{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center}
 .tt-cs .stage.phones-stage{background:transparent;box-shadow:none;border:0;overflow:visible}
 .tt-cs .phones{display:flex;gap:24px;justify-content:center;align-items:flex-start}
 .tt-cs .phone{width:min(230px,46%)}
@@ -488,25 +491,25 @@
         <div class="ba">
           <div class="ba-text"><span class="tag">First impression</span><h3>Premium from the first screen</h3><p>A calm header, visible search, occasion-led menu and editorial hero replace the busy sale banner.</p></div>
           <div><div class="toggle"><button data-v="before">Before</button><button data-v="after" class="on">After</button></div>
-            <div class="stage"><img class="v before" src="images/before-homepage-hero.webp" width="1600" height="800" alt="Old Geroo Jaipur homepage hero" loading="lazy"><img class="v after" src="images/after-homepage-hero.webp" width="1600" height="1117" alt="Redesigned homepage hero" loading="lazy"></div></div>
+            <div class="stage" style="--ar:1600/1117"><img class="v before" src="images/before-homepage-hero.webp" width="1600" height="800" alt="Old Geroo Jaipur homepage hero" loading="lazy"><img class="v after" src="images/after-homepage-hero.webp" width="1600" height="1117" alt="Redesigned homepage hero" loading="lazy"></div></div>
         </div>
 
         <div class="ba flip">
           <div class="ba-text"><span class="tag">Brand story</span><h3>Cannes, told like a story</h3><p>The Cannes moment moves from a plain banner to a dedicated story section with video and the wearer's own words.</p></div>
           <div><div class="toggle"><button data-v="before">Before</button><button data-v="after" class="on">After</button></div>
-            <div class="stage"><img class="v before" src="images/before-cannes-section.webp" width="1600" height="800" alt="Old Cannes section" loading="lazy"><img class="v after" src="images/after-cannes-section.webp" width="1600" height="977" alt="New Geroo at Cannes 2026 section" loading="lazy"></div></div>
+            <div class="stage" style="--ar:1600/977"><img class="v before" src="images/before-cannes-section.webp" width="1600" height="800" alt="Old Cannes section" loading="lazy"><img class="v after" src="images/after-cannes-section.webp" width="1600" height="977" alt="New Geroo at Cannes 2026 section" loading="lazy"></div></div>
         </div>
 
         <div class="ba">
           <div class="ba-text"><span class="tag">Conversion</span><h3>Product cards that sell</h3><p>One clean card style with a clear price and Add to Cart, so shoppers can buy straight from the homepage.</p></div>
           <div><div class="toggle"><button data-v="before">Before</button><button data-v="after" class="on">After</button></div>
-            <div class="stage"><img class="v before" src="images/before-product-cards.webp" width="800" height="373" alt="Old product cards" loading="lazy"><img class="v after" src="images/after-product-cards.webp" width="1600" height="933" alt="New bestseller cards with Add to Cart" loading="lazy"></div></div>
+            <div class="stage" style="--ar:1600/933"><img class="v before" src="images/before-product-cards.webp" width="800" height="373" alt="Old product cards" loading="lazy"><img class="v after" src="images/after-product-cards.webp" width="1600" height="933" alt="New bestseller cards with Add to Cart" loading="lazy"></div></div>
         </div>
 
         <div class="ba flip">
           <div class="ba-text"><span class="tag">Social proof</span><h3>Celebrity Closet, made shoppable</h3><p>The rotating celebrity carousel becomes a clean, shoppable closet with each look linked to its product.</p></div>
           <div><div class="toggle"><button data-v="before">Before</button><button data-v="after" class="on">After</button></div>
-            <div class="stage"><img class="v before" src="images/before-celebrities-carousel.webp" width="1600" height="973" alt="Old Celebrities Collection carousel" loading="lazy"><img class="v after" src="images/after-celebrities-section.webp" width="1600" height="941" alt="New Chosen by Celebrities section" loading="lazy"></div></div>
+            <div class="stage" style="--ar:1600/973"><img class="v before" src="images/before-celebrities-carousel.webp" width="1600" height="973" alt="Old Celebrities Collection carousel" loading="lazy"><img class="v after" src="images/after-celebrities-section.webp" width="1600" height="941" alt="New Chosen by Celebrities section" loading="lazy"></div></div>
         </div>
 
         <div class="ba">
@@ -550,7 +553,7 @@
         <div class="ba flip">
           <div class="ba-text"><span class="tag">Desktop</span><h3>Filters that are easy to find</h3><p>Filters sit beside the grid, with item count and sort options above it.</p></div>
           <div><div class="toggle"><button data-v="before">Before</button><button data-v="after" class="on">After</button></div>
-            <div class="stage"><img class="v before" src="images/before-desktop-collection.webp" width="1600" height="794" alt="Old desktop collection grid" loading="lazy"><img class="v after" src="images/after-desktop-collection.webp" width="800" height="498" alt="New desktop collection page with filters" loading="lazy"></div></div>
+            <div class="stage" style="--ar:800/498"><img class="v before" src="images/before-desktop-collection.webp" width="1600" height="794" alt="Old desktop collection grid" loading="lazy"><img class="v after" src="images/after-desktop-collection.webp" width="800" height="498" alt="New desktop collection page with filters" loading="lazy"></div></div>
         </div>
       </div>
 
@@ -568,7 +571,7 @@
         <div class="ba flip">
           <div class="ba-text"><span class="tag new">New · Metafields</span><h3>"More Options" in one click</h3><p>Colour was asked twice. Now one link opens a panel with the same design in other colours.</p></div>
           <div><div class="toggle"><button data-v="before">Before</button><button data-v="after" class="on">After</button></div>
-            <div class="stage"><img class="v before" src="images/before-product-page-colours.webp" width="800" height="455" alt="Old product page with duplicate colour selection" loading="lazy"><img class="v after" src="images/after-more-options-panel.webp" width="800" height="498" alt="New More Options side panel" loading="lazy"></div></div>
+            <div class="stage" style="--ar:800/498"><img class="v before" src="images/before-product-page-colours.webp" width="800" height="455" alt="Old product page with duplicate colour selection" loading="lazy"><img class="v after" src="images/after-more-options-panel.webp" width="800" height="498" alt="New More Options side panel" loading="lazy"></div></div>
         </div>
         <div class="ba">
           <div class="ba-text"><span class="tag new">New · AOV</span><h3>Stitching services add-on</h3><p>Blouse, petticoat or pre-drape stitching at checkout, with a measurement form and a live total.</p></div>
